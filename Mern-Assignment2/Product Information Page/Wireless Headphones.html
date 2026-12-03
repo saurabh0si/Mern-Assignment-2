@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Information</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            background-color: #e8eaf6;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .product-card {
+            width: 1000px;
+            max-width: 90%;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            background-color: white;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 4px 12px #ccc;
+        }
+
+        .product-image {
+            width: 450px;
+            height: 450px;
+            object-fit: contain;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 30px;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d62828;
+            margin: 20px 0;
+        }
+
+        h3 {
+            color: #222;
+        }
+
+        .features {
+            line-height: 2;
+            color: #444;
+        }
+
+        .category {
+            background-color: #eeeeee;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            color: #222;
+        }
+
+        input {
+            width: 60px;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        #calculateBtn {
+            background-color: #222;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #calculateBtn:hover {
+            background-color: #444;
+        }
+
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 750px) {
+            .product-card {
+                flex-direction: column;
+                text-align: center;
+                width: 90%;
+            }
+
+            .product-image {
+                width: 350px;
+                height: 350px;
+            }
+
+            .product-details {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Information</h1>
+
+    <main class="product-card">
+
+        <section>
+            <img src="Wireless Headphones.jpg" alt="Black Wireless Headphones" class="product-image">
+        </section>
+
+        <section class="product-details">
+
+            <h2 class="product-name">Wireless Headphones</h2>
+
+            <p class="description">
+                These wireless headphones provide good sound quality
+                and comfortable use. They are suitable for music,
+                gaming, online classes and entertainment.
+            </p>
+
+            <p class="price">Price: ₹1,999</p>
+
+            <h3>Features</h3>
+
+            <ul class="features">
+                <li>Color: Black</li>
+                <li>Bluetooth Connectivity</li>
+                <li>Comfortable Over-Ear Design</li>
+                <li>Long Battery Life</li>
+                <li>Built-in Microphone</li>
+            </ul>
+
+            <aside class="category">
+                <strong>Category:</strong> Electronics - Audio
+            </aside>
+
+            <label for="quantity">Quantity:</label>
+
+            <input type="number" id="quantity" value="1" min="1">
+
+            <br><br>
+
+            <button id="calculateBtn" onclick="calculatePrice()">
+                Calculate Price
+            </button>
+
+            <p id="result"></p>
+
+        </section>
+
+    </main>
+
+    <script>
+        function calculatePrice() {
+            let price = 1999;
+            let quantity = document.getElementById("quantity").value;
+            let total = price * quantity;
+
+            document.getElementById("result").innerHTML =
+                "Total Price: ₹" + total;
+        }
+    </script>
+
+</body>
+
+</html>

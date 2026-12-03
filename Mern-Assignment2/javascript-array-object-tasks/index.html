@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Array &amp; Object Tasks</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      max-width: 760px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h1 {
+      color: #0f172a;
+      margin-bottom: 1rem;
+    }
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Console Output</h1>
+  <pre id="output"></pre>
+
+  <script>
+    const outputEl = document.getElementById("output");
+    const originalLog = console.log;
+
+    console.log = (...args) => {
+      originalLog(...args);
+      const formatted = args
+        .map((arg) => (typeof arg === "object" ? JSON.stringify(arg, null, 2) : String(arg)))
+        .join(" ");
+      outputEl.textContent += formatted + "\n";
+    };
+  </script>
+  <script src="courses.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
